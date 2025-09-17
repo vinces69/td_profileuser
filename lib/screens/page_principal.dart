@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:td_profileuser/screens/contact_profile.dart';
 import 'package:td_profileuser/widgets/app_bar.dart';
 
 class ProfilPage extends StatelessWidget {
+  const ProfilPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarPrincipal(),
+      appBar: AppBarPrincipal(titre: 'Mon profil',),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -28,14 +31,25 @@ class ProfilPage extends StatelessWidget {
             ),
             SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () {
-                print('Bouton cliqué !');
-              },
-              child: Text('Contacter'),
+                onPressed: () {
+                Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => EmailPage()),
+                    );
+              },              
+              child: Row(
+              mainAxisSize: MainAxisSize.min, 
+              children: [
+                Icon(Icons.email, color: Colors.blue),
+                SizedBox(width: 8), 
+                Text('Contacter'),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
+    ),
     );
   }
-}
+}   
+      

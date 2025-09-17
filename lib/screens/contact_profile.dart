@@ -16,7 +16,7 @@ class _EmailPageState extends State<EmailPage> {
   final TextEditingController subjectController = TextEditingController();
   final TextEditingController bodyController = TextEditingController();
 
-  Future<void> _sendEmail() async {
+  Future<void> sendEmail() async {
     final String email = emailController.text;
     final String subject = Uri.encodeComponent(subjectController.text);
     final String body = Uri.encodeComponent(bodyController.text);
@@ -49,7 +49,7 @@ class _EmailPageState extends State<EmailPage> {
       appBar: AppBarPrincipal(titre: "Contacter moi"),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
+        child: ListView(
           children: [
             const SizedBox(height: 20),
             Row(
@@ -97,7 +97,7 @@ class _EmailPageState extends State<EmailPage> {
             ),
             const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: _sendEmail,
+              onPressed: sendEmail,
               child: const Text('Envoyer le mail'),
             ),
           ],

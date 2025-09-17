@@ -52,9 +52,19 @@ class _EmailPageState extends State<EmailPage> {
         child: Column(
           children: [
             const SizedBox(height: 20),
-            Text( 'Envoyer moi un email', 
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),             
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                CircleAvatar(
+                  radius: 20,
+                  backgroundImage: NetworkImage('https://cdn-icons-png.flaticon.com/512/1077/1077114.png'),
+                ),
+                SizedBox(width: 10),
+                Text( 'Envoyer moi un email', 
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                ),   
+              ],
+            ),                      
             const SizedBox(height: 50),
             TextField(
               controller: emailController,
@@ -63,6 +73,9 @@ class _EmailPageState extends State<EmailPage> {
                 border: OutlineInputBorder(),
               ),
               keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              autocorrect: false,
+              enableSuggestions: false,
             ),
             const SizedBox(height: 12),
             TextField(
@@ -79,7 +92,8 @@ class _EmailPageState extends State<EmailPage> {
                 labelText: 'Message',
                 border: OutlineInputBorder(),
               ),
-              maxLines: 5,
+              maxLines: 10,
+              keyboardType: TextInputType.multiline,
             ),
             const SizedBox(height: 20),
             ElevatedButton(
